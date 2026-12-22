@@ -1,0 +1,18 @@
+{
+  "uri": "https://a2a-protocol.org/extensions/settlement-skill/v1",
+  "description": "Paid skill with escrow settlement and attested delivery",
+  "required": false,
+  "params": {
+    "skills": [
+      {
+        "skillId": "market-report",
+        "price": { "amount": "5.00", "currency": "USD" },
+        "rails": [
+          { "chain": "eip155:8453", "asset": "USDC", "escrow": "0x0000000000000000000000000000000000000001" }
+        ],
+        "attestWindowSeconds": 86400,
+        "refundIfUnattested": true
+      }
+    ]
+  }
+}

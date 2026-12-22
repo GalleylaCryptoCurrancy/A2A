@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a2a-protocol.org/extensions/settlement-skill/v1/schema.json",
+  "title": "Settlement Skill extension params and task metadata",
+  "definitions": {
+    "offer": {
+      "type": "object",
+      "required": ["skillId", "price", "rails", "attestWindowSeconds", "refundIfUnattested"],
+      "properties": {
+        "skillId": { "type": "string", "minLength": 1 },
+        "price": {
+          "type": "object",
+          "required": ["amount", "currency"],
+          "properties": {
+            "amount": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,6})?$" },
+            "currency": { "type": "string", "minLength": 3 }
+          }
+        },
+        "rails": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["chain", "asset", "escrow"],
+            "properties": {
+              "chain": { "type": "string", "pattern": "^[a-z0-9-]+:[A-Za-z0-9._-]+$" },
+              "asset": { "type": "string", "minLength": 1 },
+              "escrow": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "attestWindowSeconds": { "type": "integer", "minimum": 60 },
+        "refundIfUnattested": { "type": "boolean" }
+      }
+    },
+    "taskMetadata": {
+      "type": "object",
+      "required": ["dealId", "skillId", "state"],
+      "properties": {
+        "dealId": { "type": "string", "minLength": 1 },
+        "skillId": { "type": "string", "minLength": 1 },
+        "state": { "enum": ["offered", "funded", "delivered", "attested", "released", "refunded", "disputed"] },
+        "contentSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "attestDeadline": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}
